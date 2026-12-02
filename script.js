@@ -1,91 +1,109 @@
+const API_URL = "https://dummyjson.com/quotes/random";
+const STORAGE_KEY = "favorites";
 
-// Находим элементы HTML
-const quoteElement = document.getElementById("quote");
-const authorElement = document.getElementById("author");
-const newQuoteButton = document.getElementById("new-quote");
+const quoteEl = document.getElementById("quote");
+const authorEl = document.getElementById("author");
+const newQuoteBtn = document.getElementById("newQuoteBtn");
+const copyBtn = document.getElementById("copyBtn");
+const favBtn = document.getElementById("favBtn");
+const favList = document.getElementById("favList");
 
-// Функция получения цитаты
-async function getQuote() {
+let currentQuote = null;
+let favorites = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
 
-    try {
-        // Показываем загрузку
-        quoteElement.textContent = "Loading...";
-        authorElement.textContent = "";
-
-        // Отправляем запрос к API
-        const response = await fetch(
-            "https://dummyjson.com/quotes/random"
-        );
-
-        // Проверяем ответ
-        if (!response.ok) {
-            throw new Error("API Error");
-        }
-
-        // Получаем данные
-        const data = await response.json();
-
-        // Показываем цитату и автора
-        quoteElement.textContent = `"${data.quote}"`;
-        authorElement.textContent = "— " + data.author;
-
-    } catch (error) {
-
-        quoteElement.textContent =
-            "Oops! Something went wrong.";
-
-        authorElement.textContent =
-            "Please try again.";
-
-        console.log(error);
-    }
+function saveFavorites() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
 }
 
-// Кнопка получения новой цитаты
-newQuoteButton.addEventListener("click", getQuote);
+function renderFavorites() {
+  if (favorites.length === 0) {
+    favList.innerHTML = `<li class="empty">Пока нет сохранённых цитат.</li>`;
+    return;
+  }
 
-// Загружаем цитату при открытии сайта
+  favList.innerHTML = favorites
+    .map(
+      (item, index) => `
+        <li class="fav-item">
+          <span>«${item.quote}» — <strong>${item.author}</strong></span>
+          <button class="remove-btn" data-index="${index}" type="button">✕</button>
+        </li>
+      `
+    )
+    .join("");
+}
+
+async function getQuote() {
+  currentQuote = null;
+  quoteEl.textContent = "Загрузка цитаты...";
+  authorEl.textContent = "";
+  newQuoteBtn.disabled = true;
+  copyBtn.disabled = true;
+  favBtn.disabled = true;
+
+  try {
+    const response = await fetch(API_URL);
+    if (!response.ok) {
+      throw new Error("Ошибка загрузки");
+    }
+
+    const data = await response.json();
+    currentQuote = {
+      quote: data.quote,
+      author: data.author
+    };
+
+    quoteEl.textContent = `«${currentQuote.quote}»`;
+    authorEl.textContent = currentQuote.author;
+    copyBtn.disabled = false;
+    favBtn.disabled = false;
+  } catch {
+    quoteEl.textContent = "Не удалось загрузить цитату.";
+    authorEl.textContent = "";
+  } finally {
+    newQuoteBtn.disabled = false;
+  }
+}
+
+newQuoteBtn.addEventListener("click", getQuote);
+
+copyBtn.addEventListener("click", async () => {
+  if (!currentQuote) return;
+
+  try {
+    await navigator.clipboard.writeText(`«${currentQuote.quote}» — ${currentQuote.author}`);
+    copyBtn.textContent = "✓ Copied!";
+  } catch {
+    copyBtn.textContent = "Ошибка";
+  }
+
+  setTimeout(() => {
+    copyBtn.textContent = "Копировать";
+  }, 1500);
+});
+
+favBtn.addEventListener("click", () => {
+  if (!currentQuote) return;
+
+  const alreadySaved = favorites.some(
+    (item) => item.quote === currentQuote.quote && item.author === currentQuote.author
+  );
+
+  if (!alreadySaved) {
+    favorites.push(currentQuote);
+    saveFavorites();
+    renderFavorites();
+  }
+});
+
+favList.addEventListener("click", (event) => {
+  if (!event.target.classList.contains("remove-btn")) return;
+
+  const index = Number(event.target.dataset.index);
+  favorites.splice(index, 1);
+  saveFavorites();
+  renderFavorites();
+});
+
+renderFavorites();
 getQuote();
-const copyButton = document.getElementById("copy-quote");
-
-copyButton.addEventListener("click", async () => {
-    const copyButton = document.getElementById("copy-quote");
-
-copyButton.addEventListener("click", async () => {
-    
-    if (quoteElement.textContent === "Loading..." || quoteElement.textContent.includes("Oops")) {
-        return; // Если цитата еще грузится или ошибка — ничего не делаем и выходим
-    }
-
-    const text = quoteElement.textContent + " " +
-                 authorElement.textContent;
-
-    try {
-        await navigator.clipboard.writeText(text);
-
-        copyButton.textContent = "✓ Copied!";
-
-        setTimeout(() => {
-            copyButton.textContent = "📋 Copy";
-        }, 1500);
-
-    } catch (error) {
-        alert("Unable to copy quote!");
-    }
-});
-    const text = quoteElement.textContent + " " +
-                 authorElement.textContent;
-
-    try {
-        await navigator.clipboard.writeText(text);
-
-        copyButton.textContent = "✓ Copied!";
-
-        setTimeout(() => {
-            copyButton.textContent = "📋 Copy";
-        }, 1500);
-
-    } catch (error) {
-        alert("Unable to copy quote!");
-    }
-});
