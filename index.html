@@ -1,45 +1,36 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Quote Generator</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="cat.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quote Generator</title>
+  <link rel="icon" href="cat.png" type="image/png" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <main class="app">
+    <section class="quote-card" aria-live="polite">
+      <p id="quoteText" class="quote-text">Загрузка цитаты...</p>
+      <p id="quoteAuthor" class="quote-author"></p>
 
-    <div class="container">
+      <div class="actions">
+        <button id="newQuoteBtn" class="btn btn-primary" type="button">Новая цитата</button>
+        <button id="copyBtn" class="btn btn-secondary" type="button">Копировать</button>
+        <button id="favoriteBtn" class="btn btn-favorite" type="button" aria-pressed="false">
+          ♡ В избранное
+        </button>
+      </div>
+    </section>
 
-        <h1>❞ Quote Generator</h1>
+    <section class="favorites-section" aria-label="Избранные цитаты">
+      <div class="favorites-header">
+        <h2>Избранное (<span id="favoritesCount">0</span>)</h2>
+        <button id="clearFavoritesBtn" class="btn-link" type="button">Очистить всё</button>
+      </div>
+      <ul id="favoritesList" class="favorites-list"></ul>
+    </section>
+  </main>
 
-        <div class="quote-box">
-
-            <span class="quote-left">❝</span>
-
-            <p id="quote">
-                The best time to plant a tree was
-                20 years ago. The second best time is now.
-            </p>
-
-            <span class="quote-right">❞</span>
-
-            <h3 id="author">— Chinese Proverb</h3>
-
-        </div>
-
-        <div class="buttons">
-            <button id="new-quote">⇄ New Quote</button>
-            <button id="copy-quote">📋 Copy</button>
-        </div>
-
-        <p class="description">
-            Click the button to generate a new inspirational quote
-        </p>
-
-    </div>
-
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
