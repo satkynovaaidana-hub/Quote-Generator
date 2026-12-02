@@ -3,43 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Random Quote Generator</title>
+  <title>Quote Generator</title>
   <link rel="icon" href="cat.png" type="image/png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <h1>Random Quote Generator</h1>
-      <p>Discover inspiring quotes from great minds around the world</p>
-    </header>
+  <main class="card">
+    <h1><span class="title-icon">❞</span> Quote Generator</h1>
 
-    <section class="quote-card" aria-live="polite">
-      <div class="quote-icon" aria-hidden="true">“</div>
-      <blockquote id="quote" class="quote-text">Loading quote...</blockquote>
-      <p id="author" class="quote-author"></p>
-
-      <div class="buttons">
-        <button id="newQuoteBtn" class="btn btn-primary" type="button">New Quote</button>
-        <button id="copyBtn" class="btn btn-secondary" type="button">Copy Quote</button>
-        <button id="favBtn" class="btn btn-secondary" type="button">♡ Save</button>
-      </div>
-    </section>
-
-    <button id="openFavsBtn" class="fav-toggle" type="button">
-      Favorites (<span id="favCount">0</span>)
-    </button>
-  </main>
-
-  <div id="favModal" class="modal hidden">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2>Saved Quotes</h2>
-        <button id="closeFavsBtn" class="close-btn" type="button">✕</button>
-      </div>
-      <ul id="favList" class="fav-list"></ul>
+    <div class="quote-wrap">
+      <span class="deco-left">❞</span>
+      <p id="quote" class="quote">"Loading quote..."</p>
+      <span class="deco-right">❝</span>
     </div>
-  </div>
+
+    <p id="author" class="author"></p>
+
+    <div class="buttons">
+      <button id="newBtn" class="btn-primary" type="button">⇄ New Quote</button>
+      <button id="copyBtn" class="btn-secondary" type="button">Copy</button>
+      <button id="favBtn" class="btn-secondary" type="button">♡ Save</button>
+    </div>
+
+    <p class="hint">Click the button to generate a new inspirational quote</p>
+
+    <button id="toggleFavs" class="fav-toggle" type="button">Favorites (0)</button>
+    <ul id="favList" class="fav-list hidden"></ul>
+  </main>
 
   <script src="script.js"></script>
 </body>
