@@ -1,138 +1,125 @@
-
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, #edf3ff, #e1e9ff);
-    font-family: Arial, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #edf3ff 0%, #e1e9ff 100%);
+  color: #172b49;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
 }
 
 .container {
-    width: 78%;
-    min-height: 655px;
-    background: white;
-    border-radius: 22px;
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 65px 40px;
-    text-align: center;
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-h1 {
-    font-size: 44px;
-    color: #172b49;
-    margin-bottom: 55px;
-}
-
-.quote-box {
-    position: relative;
-    width: 100%;
-    max-width: 850px;
-}
-
-.quote-left,
-.quote-right {
-    position: absolute;
-    font-size: 65px;
-    color: #c4d0ff;
-    font-weight: bold;
-}
-
-.quote-left {
-    top: -50px;
-    left: -30px;
-}
-
-.quote-right {
-    bottom: 30px;
-    right: -25px;
+.card,
+.favorites {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 10px 25px rgba(23, 43, 73, 0.08);
 }
 
 #quote {
-    font-size: 36px;
-    font-style: italic;
-    line-height: 1.4;
-    color: #263b5a;
-    margin-bottom: 65px;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: #263b5a;
+  margin-bottom: 10px;
 }
 
 #author {
-    font-size: 26px;
-    font-weight: normal;
-    color: #5638ff;
-    margin-bottom: 45px;
-}
-
-button {
-    background: #5035f5;
-    color: white;
-    border: none;
-    border-radius: 14px;
-    padding: 17px 30px;
-    font-size: 20px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-    box-shadow: 0 0 0 5px #d5d5d5;
-}
-
-button:hover {
-    background: #3820d5;
-    transform: translateY(-3px);
-}
-
-.description {
-    margin-top: 55px;
-    color: #65758c;
-    font-size: 20px;
-}
-
-/* Адаптация для телефона */
-
-@media (max-width: 768px) {
-    .container {
-        width: 92%;
-        min-height: auto;
-        padding: 40px 20px;
-    }
-
-    h1 {
-        font-size: 30px;
-        margin-bottom: 50px;
-    }
-
-    #quote {
-        font-size: 23px;
-    }
-
-    #author {
-        font-size: 20px;
-    }
-
-    .quote-left,
-    .quote-right {
-        font-size: 40px;
-    }
-
-    .description {
-        font-size: 15px;
-        margin-top: 40px;
-    }
+  font-size: 1rem;
+  font-weight: bold;
+  color: #5638ff;
+  margin-bottom: 20px;
 }
 
 .buttons {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    flex-wrap: wrap;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#newQuoteBtn {
+  background: #5035f5;
+  color: #ffffff;
+}
+
+#newQuoteBtn:hover:not(:disabled) {
+  background: #3820d5;
+}
+
+#copyBtn,
+#favBtn {
+  background: #edf3ff;
+  color: #172b49;
+}
+
+#copyBtn:hover:not(:disabled),
+#favBtn:hover:not(:disabled) {
+  background: #c4d0ff;
+}
+
+.favorites h2 {
+  font-size: 1.1rem;
+  margin-bottom: 14px;
+}
+
+#favList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fav-item {
+  background: #f8faff;
+  border: 1px solid #e1e9ff;
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.remove-btn {
+  background: #edf3ff;
+  color: #172b49;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+.remove-btn:hover {
+  background: #c4d0ff;
+}
+
+.empty {
+  color: #65758c;
+  font-size: 0.95rem;
+}
