@@ -1,35 +1,49 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quote Generator</title>
-  <link rel="icon" href="cat.png" type="image/png" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="cat.png">
 </head>
 <body>
-  <main class="card">
-    <h1><span class="title-icon">❞</span> Quote Generator</h1>
 
-    <div class="quote-wrap">
-      <span class="deco-left">❞</span>
-      <p id="quote" class="quote">"Loading quote..."</p>
-      <span class="deco-right">❝</span>
+  <div class="container">
+
+    <h1>❞ Quote Generator</h1>
+
+    <div class="quote-box">
+
+      <span class="quote-left">❝</span>
+
+      <p id="quote">
+        The best time to plant a tree was
+        20 years ago. The second best time is now.
+      </p>
+
+      <span class="quote-right">❞</span>
+
+      <h3 id="author">— Chinese Proverb</h3>
+
     </div>
-
-    <p id="author" class="author"></p>
 
     <div class="buttons">
-      <button id="newBtn" class="btn-primary" type="button">⇄ New Quote</button>
-      <button id="copyBtn" class="btn-secondary" type="button">Copy</button>
-      <button id="favBtn" class="btn-secondary" type="button">♡ Save</button>
+      <button id="new-quote">⇄ New Quote</button>
+      <button id="copy-quote">📋 Copy</button>
+      <button id="favorite-quote">⭐ Favorite</button>
     </div>
 
-    <p class="hint">Click the button to generate a new inspirational quote</p>
+    <p class="description">
+      Click the button to generate a new inspirational quote
+    </p>
 
-    <button id="toggleFavs" class="fav-toggle" type="button">Favorites (0)</button>
-    <ul id="favList" class="fav-list hidden"></ul>
-  </main>
+    <div class="favorites-section">
+      <h2>Favorites</h2>
+      <ul id="favorites-list"></ul>
+    </div>
+
+  </div>
 
   <script src="script.js"></script>
 </body>
