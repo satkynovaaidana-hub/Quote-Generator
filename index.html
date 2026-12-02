@@ -8,26 +8,21 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="app">
-    <section class="quote-card" aria-live="polite">
-      <p id="quoteText" class="quote-text">Загрузка цитаты...</p>
-      <p id="quoteAuthor" class="quote-author"></p>
+  <main class="container">
+    <section class="card">
+      <p id="quote">Загрузка цитаты...</p>
+      <p id="author"></p>
 
-      <div class="actions">
-        <button id="newQuoteBtn" class="btn btn-primary" type="button">Новая цитата</button>
-        <button id="copyBtn" class="btn btn-secondary" type="button">Копировать</button>
-        <button id="favoriteBtn" class="btn btn-favorite" type="button" aria-pressed="false">
-          ♡ В избранное
-        </button>
+      <div class="buttons">
+        <button id="newQuoteBtn" type="button">Новая цитата</button>
+        <button id="copyBtn" type="button">Копировать</button>
+        <button id="favBtn" type="button">♡ В избранное</button>
       </div>
     </section>
 
-    <section class="favorites-section" aria-label="Избранные цитаты">
-      <div class="favorites-header">
-        <h2>Избранное (<span id="favoritesCount">0</span>)</h2>
-        <button id="clearFavoritesBtn" class="btn-link" type="button">Очистить всё</button>
-      </div>
-      <ul id="favoritesList" class="favorites-list"></ul>
+    <section class="favorites">
+      <h2>Избранное</h2>
+      <ul id="favList"></ul>
     </section>
   </main>
 
