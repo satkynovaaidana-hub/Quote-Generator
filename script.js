@@ -6,6 +6,9 @@ const authorEl = document.getElementById("author");
 const newQuoteBtn = document.getElementById("newQuoteBtn");
 const copyBtn = document.getElementById("copyBtn");
 const favBtn = document.getElementById("favBtn");
+const openFavsBtn = document.getElementById("openFavsBtn");
+const closeFavsBtn = document.getElementById("closeFavsBtn");
+const favModal = document.getElementById("favModal");
 const favList = document.getElementById("favList");
 const favCount = document.getElementById("favCount");
 
@@ -16,31 +19,32 @@ function saveFavorites() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
 }
 
-function isFavorite(item) {
-  if (!item) return false;
-  return favorites.some((fav) => fav.quote === item.quote && fav.author === item.author);
+function isSaved(quoteObj) {
+  if (!quoteObj) return false;
+  return favorites.some((item) => item.quote === quoteObj.quote && item.author === quoteObj.author);
 }
 
-function updateFavButton() {
+function updateFavState() {
+  favCount.textContent = favorites.length;
+
   if (!currentQuote) {
     favBtn.disabled = true;
-    favBtn.textContent = "♡ Favorite";
-    favBtn.classList.remove("saved");
+    favBtn.textContent = "♡ Save";
+    favBtn.classList.remove("active");
     return;
   }
 
   favBtn.disabled = false;
-  const saved = isFavorite(currentQuote);
-  favBtn.textContent = saved ? "♥ Favorited" : "♡ Favorite";
-  favBtn.classList.toggle("saved", saved);
+  const saved = isSaved(currentQuote);
+  favBtn.textContent = saved ? "♥ Saved" : "♡ Save";
+  favBtn.classList.toggle("active", saved);
 }
 
 function renderFavorites() {
-  favCount.textContent = favorites.length;
+  updateFavState();
 
   if (favorites.length === 0) {
-    favList.innerHTML = `<li class="empty-state">No saved quotes yet.</li>`;
-    updateFavButton();
+    favList.innerHTML = `<li class="empty">No saved quotes yet.</li>`;
     return;
   }
 
@@ -48,33 +52,15 @@ function renderFavorites() {
     .map(
       (item, index) => `
         <li class="fav-item">
-          <div class="fav-text">
-            <span class="fav-quote">"${item.quote}"</span>
+          <div>
+            <p class="fav-quote">"${item.quote}"</p>
             <span class="fav-author">${item.author}</span>
           </div>
-          <div class="fav-actions">
-            <button class="btn-mini copy-fav" data-index="${index}" type="button">Copy</button>
-            <button class="btn-mini remove-fav" data-index="${index}" type="button">✕</button>
-          </div>
+          <button class="remove-btn" data-index="${index}" type="button">✕</button>
         </li>
       `
     )
     .join("");
-
-  updateFavButton();
-}
-
-async function copyToClipboard(text, button) {
-  try {
-    await navigator.clipboard.writeText(text);
-    button.textContent = "✓ Copied!";
-  } catch {
-    button.textContent = "Error";
-  }
-
-  setTimeout(() => {
-    button.textContent = "Copy";
-  }, 1500);
 }
 
 async function getQuote() {
@@ -83,43 +69,50 @@ async function getQuote() {
   authorEl.textContent = "";
   newQuoteBtn.disabled = true;
   copyBtn.disabled = true;
-  updateFavButton();
+  updateFavState();
 
   try {
     const response = await fetch(API_URL);
-    if (!response.ok) throw new Error("Server error");
+    if (!response.ok) throw new Error("Failed to fetch");
 
     const data = await response.json();
-    currentQuote = {
-      quote: data.quote,
-      author: data.author
-    };
+    currentQuote = { quote: data.quote, author: data.author };
 
     quoteEl.textContent = currentQuote.quote;
     authorEl.textContent = currentQuote.author;
     copyBtn.disabled = false;
   } catch {
-    quoteEl.textContent = "Failed to load quote. Please check your connection.";
+    quoteEl.textContent = "Failed to load quote. Please try again.";
     authorEl.textContent = "";
   } finally {
     newQuoteBtn.disabled = false;
-    updateFavButton();
+    updateFavState();
   }
 }
 
 newQuoteBtn.addEventListener("click", getQuote);
 
-copyBtn.addEventListener("click", () => {
+copyBtn.addEventListener("click", async () => {
   if (!currentQuote) return;
-  copyToClipboard(`"${currentQuote.quote}" — ${currentQuote.author}`, copyBtn);
+
+  try {
+    await navigator.clipboard.writeText(`"${currentQuote.quote}" — ${currentQuote.author}`);
+    copyBtn.textContent = "✓ Copied!";
+  } catch {
+    copyBtn.textContent = "Error";
+  }
+
+  setTimeout(() => {
+    copyBtn.textContent = "Copy Quote";
+  }, 1500);
 });
 
 favBtn.addEventListener("click", () => {
   if (!currentQuote) return;
 
-  if (isFavorite(currentQuote)) {
+  if (isSaved(currentQuote)) {
     favorites = favorites.filter(
-      (fav) => !(fav.quote === currentQuote.quote && fav.author === currentQuote.author)
+      (item) => !(item.quote === currentQuote.quote && item.author === currentQuote.author)
     );
   } else {
     favorites.unshift(currentQuote);
@@ -129,20 +122,18 @@ favBtn.addEventListener("click", () => {
   renderFavorites();
 });
 
-favList.addEventListener("click", (event) => {
-  const index = Number(event.target.dataset.index);
-  if (Number.isNaN(index)) return;
+openFavsBtn.addEventListener("click", () => favModal.classList.remove("hidden"));
+closeFavsBtn.addEventListener("click", () => favModal.classList.add("hidden"));
+favModal.addEventListener("click", (e) => {
+  if (e.target === favModal) favModal.classList.add("hidden");
+});
 
-  if (event.target.classList.contains("copy-fav")) {
-    const item = favorites[index];
-    copyToClipboard(`"${item.quote}" — ${item.author}`, event.target);
-  }
-
-  if (event.target.classList.contains("remove-fav")) {
-    favorites.splice(index, 1);
-    saveFavorites();
-    renderFavorites();
-  }
+favList.addEventListener("click", (e) => {
+  if (!e.target.classList.contains("remove-btn")) return;
+  const index = Number(e.target.dataset.index);
+  favorites.splice(index, 1);
+  saveFavorites();
+  renderFavorites();
 });
 
 renderFavorites();
