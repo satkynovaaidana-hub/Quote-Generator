@@ -1,62 +1,28 @@
-const API_URL = "https://dummyjson.com/quotes/random";
-const STORAGE_KEY = "favorites";
-
 const quoteEl = document.getElementById("quote");
 const authorEl = document.getElementById("author");
-const newQuoteBtn = document.getElementById("newQuoteBtn");
+const newBtn = document.getElementById("newBtn");
 const copyBtn = document.getElementById("copyBtn");
 const favBtn = document.getElementById("favBtn");
-const openFavsBtn = document.getElementById("openFavsBtn");
-const closeFavsBtn = document.getElementById("closeFavsBtn");
-const favModal = document.getElementById("favModal");
+const toggleFavs = document.getElementById("toggleFavs");
 const favList = document.getElementById("favList");
-const favCount = document.getElementById("favCount");
 
-let currentQuote = null;
-let favorites = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+let current = null;
+let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
 
-function saveFavorites() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
-}
-
-function isSaved(quoteObj) {
-  if (!quoteObj) return false;
-  return favorites.some((item) => item.quote === quoteObj.quote && item.author === quoteObj.author);
-}
-
-function updateFavState() {
-  favCount.textContent = favorites.length;
-
-  if (!currentQuote) {
-    favBtn.disabled = true;
-    favBtn.textContent = "♡ Save";
-    favBtn.classList.remove("active");
-    return;
-  }
-
-  favBtn.disabled = false;
-  const saved = isSaved(currentQuote);
-  favBtn.textContent = saved ? "♥ Saved" : "♡ Save";
-  favBtn.classList.toggle("active", saved);
-}
-
-function renderFavorites() {
-  updateFavState();
+function renderFavs() {
+  toggleFavs.textContent = `Favorites (${favorites.length})`;
 
   if (favorites.length === 0) {
-    favList.innerHTML = `<li class="empty">No saved quotes yet.</li>`;
+    favList.innerHTML = `<li>No saved quotes yet.</li>`;
     return;
   }
 
   favList.innerHTML = favorites
     .map(
-      (item, index) => `
-        <li class="fav-item">
-          <div>
-            <p class="fav-quote">"${item.quote}"</p>
-            <span class="fav-author">${item.author}</span>
-          </div>
-          <button class="remove-btn" data-index="${index}" type="button">✕</button>
+      (item, i) => `
+        <li>
+          <span>"${item.quote}" — <b>${item.author}</b></span>
+          <button class="del-btn" data-index="${i}" type="button">✕</button>
         </li>
       `
     )
@@ -64,77 +30,61 @@ function renderFavorites() {
 }
 
 async function getQuote() {
-  currentQuote = null;
-  quoteEl.textContent = "Loading quote...";
+  current = null;
+  quoteEl.textContent = '"Loading quote..."';
   authorEl.textContent = "";
-  newQuoteBtn.disabled = true;
+  newBtn.disabled = true;
   copyBtn.disabled = true;
-  updateFavState();
+  favBtn.disabled = true;
 
   try {
-    const response = await fetch(API_URL);
-    if (!response.ok) throw new Error("Failed to fetch");
+    const res = await fetch("https://dummyjson.com/quotes/random");
+    const data = await res.json();
 
-    const data = await response.json();
-    currentQuote = { quote: data.quote, author: data.author };
-
-    quoteEl.textContent = currentQuote.quote;
-    authorEl.textContent = currentQuote.author;
+    current = { quote: data.quote, author: data.author };
+    quoteEl.textContent = `"${current.quote}"`;
+    authorEl.textContent = `— ${current.author}`;
     copyBtn.disabled = false;
+    favBtn.disabled = false;
   } catch {
-    quoteEl.textContent = "Failed to load quote. Please try again.";
-    authorEl.textContent = "";
+    quoteEl.textContent = '"Failed to load quote."';
   } finally {
-    newQuoteBtn.disabled = false;
-    updateFavState();
+    newBtn.disabled = false;
   }
 }
 
-newQuoteBtn.addEventListener("click", getQuote);
+newBtn.addEventListener("click", getQuote);
 
 copyBtn.addEventListener("click", async () => {
-  if (!currentQuote) return;
-
-  try {
-    await navigator.clipboard.writeText(`"${currentQuote.quote}" — ${currentQuote.author}`);
-    copyBtn.textContent = "✓ Copied!";
-  } catch {
-    copyBtn.textContent = "Error";
-  }
-
+  if (!current) return;
+  await navigator.clipboard.writeText(`"${current.quote}" — ${current.author}`);
+  copyBtn.textContent = "✓ Copied!";
   setTimeout(() => {
-    copyBtn.textContent = "Copy Quote";
+    copyBtn.textContent = "Copy";
   }, 1500);
 });
 
 favBtn.addEventListener("click", () => {
-  if (!currentQuote) return;
+  if (!current) return;
 
-  if (isSaved(currentQuote)) {
-    favorites = favorites.filter(
-      (item) => !(item.quote === currentQuote.quote && item.author === currentQuote.author)
-    );
-  } else {
-    favorites.unshift(currentQuote);
+  const exists = favorites.some((item) => item.quote === current.quote);
+  if (!exists) {
+    favorites.push(current);
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    renderFavs();
   }
-
-  saveFavorites();
-  renderFavorites();
 });
 
-openFavsBtn.addEventListener("click", () => favModal.classList.remove("hidden"));
-closeFavsBtn.addEventListener("click", () => favModal.classList.add("hidden"));
-favModal.addEventListener("click", (e) => {
-  if (e.target === favModal) favModal.classList.add("hidden");
+toggleFavs.addEventListener("click", () => {
+  favList.classList.toggle("hidden");
 });
 
 favList.addEventListener("click", (e) => {
-  if (!e.target.classList.contains("remove-btn")) return;
-  const index = Number(e.target.dataset.index);
-  favorites.splice(index, 1);
-  saveFavorites();
-  renderFavorites();
+  if (!e.target.classList.contains("del-btn")) return;
+  favorites.splice(e.target.dataset.index, 1);
+  localStorage.setItem("favorites", JSON.stringify(favorites));
+  renderFavs();
 });
 
-renderFavorites();
+renderFavs();
 getQuote();
