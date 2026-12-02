@@ -8,32 +8,38 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="wrapper">
-    <header class="hero">
-      <span class="badge">✨ Daily Inspiration</span>
+  <main class="container">
+    <header class="header">
       <h1>Random Quote Generator</h1>
-      <p class="subtitle">Click the button to get a new quote, copy it, or save it to your favorites.</p>
+      <p>Discover inspiring quotes from great minds around the world</p>
     </header>
 
     <section class="quote-card" aria-live="polite">
-      <div class="quote-mark" aria-hidden="true">“</div>
+      <div class="quote-icon" aria-hidden="true">“</div>
       <blockquote id="quote" class="quote-text">Loading quote...</blockquote>
       <p id="author" class="quote-author"></p>
 
-      <div class="card-actions">
+      <div class="buttons">
         <button id="newQuoteBtn" class="btn btn-primary" type="button">New Quote</button>
-        <button id="copyBtn" class="btn btn-secondary" type="button">Copy</button>
-        <button id="favBtn" class="btn btn-secondary" type="button">♡ Favorite</button>
+        <button id="copyBtn" class="btn btn-secondary" type="button">Copy Quote</button>
+        <button id="favBtn" class="btn btn-secondary" type="button">♡ Save</button>
       </div>
     </section>
 
-    <section class="favorites-card">
-      <div class="favorites-top">
-        <h2>Favorites (<span id="favCount">0</span>)</h2>
+    <button id="openFavsBtn" class="fav-toggle" type="button">
+      Favorites (<span id="favCount">0</span>)
+    </button>
+  </main>
+
+  <div id="favModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2>Saved Quotes</h2>
+        <button id="closeFavsBtn" class="close-btn" type="button">✕</button>
       </div>
       <ul id="favList" class="fav-list"></ul>
-    </section>
-  </main>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
