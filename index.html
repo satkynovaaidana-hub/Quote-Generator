@@ -1,28 +1,37 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quote Generator</title>
+  <title>Random Quote Generator</title>
   <link rel="icon" href="cat.png" type="image/png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="container">
-    <section class="card">
-      <p id="quote">Загрузка цитаты...</p>
-      <p id="author"></p>
+  <main class="wrapper">
+    <header class="hero">
+      <span class="badge">✨ Daily Inspiration</span>
+      <h1>Random Quote Generator</h1>
+      <p class="subtitle">Click the button to get a new quote, copy it, or save it to your favorites.</p>
+    </header>
 
-      <div class="buttons">
-        <button id="newQuoteBtn" type="button">Новая цитата</button>
-        <button id="copyBtn" type="button">Копировать</button>
-        <button id="favBtn" type="button">♡ В избранное</button>
+    <section class="quote-card" aria-live="polite">
+      <div class="quote-mark" aria-hidden="true">“</div>
+      <blockquote id="quote" class="quote-text">Loading quote...</blockquote>
+      <p id="author" class="quote-author"></p>
+
+      <div class="card-actions">
+        <button id="newQuoteBtn" class="btn btn-primary" type="button">New Quote</button>
+        <button id="copyBtn" class="btn btn-secondary" type="button">Copy</button>
+        <button id="favBtn" class="btn btn-secondary" type="button">♡ Favorite</button>
       </div>
     </section>
 
-    <section class="favorites">
-      <h2>Избранное</h2>
-      <ul id="favList"></ul>
+    <section class="favorites-card">
+      <div class="favorites-top">
+        <h2>Favorites (<span id="favCount">0</span>)</h2>
+      </div>
+      <ul id="favList" class="fav-list"></ul>
     </section>
   </main>
 
